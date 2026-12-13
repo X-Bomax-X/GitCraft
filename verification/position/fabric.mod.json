@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"gitcraft_position_scenario","version":"1","name":"GitCraft position regression test","environment":"client","entrypoints":{"client":["dev.gitcraft.client.PositionScenario"]}}

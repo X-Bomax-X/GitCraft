@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.gitcraft.storage",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["SharedPlayerFiles", "SharedProgressFiles"],
+  "injectors": { "defaultRequire": 1 }
+}

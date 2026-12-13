@@ -1,0 +1,33 @@
+gradle.afterProject { project ->
+    if (project.name != 'gitcraft') return
+    def seed = project.findProperty('positionSeed')
+    if (!seed || !project.file(seed + '/level.dat').isFile()) throw new GradleException('Pass -PpositionSeed=<existing 1.20.1 singleplayer world>')
+    def profile = new File(project.buildDir, 'position-test/' + UUID.randomUUID())
+    project.loom.runs.named('client') {
+        runDir project.relativePath(profile)
+        vmArg '-Dgitcraft.test.profile=' + profile.absolutePath
+        vmArg '-Dgitcraft.test.seed=' + project.file(seed).absolutePath
+        vmArg '-XX:ActiveProcessorCount=4'
+        vmArg '-Xmx2G'
+    }
+    project.sourceSets.test.java.srcDir(project.file('verification/position/java'))
+    def harness = project.tasks.register('positionHarness', Jar) {
+        dependsOn project.tasks.named('testClasses')
+        from(project.sourceSets.test.output.classesDirs) { include 'dev/gitcraft/client/PositionScenario*.class' }
+        from(project.file('verification/position/fabric.mod.json'))
+        destinationDirectory = new File(profile, 'mods')
+        archiveFileName = 'position-scenario.jar'
+    }
+    project.tasks.named('runClient') {
+        dependsOn harness
+        args '--username', 'CaveTester', '--uuid', 'de3af006-f4a0-4771-902b-bdcc300e0401'
+        javaLauncher = project.javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+        doFirst {
+            profile.mkdirs()
+            new File(profile,'options.txt').text = 'version:3465\nonboardAccessibility:false\nrenderDistance:2\nsimulationDistance:5\npauseOnLostFocus:false\nsoundCategory_master:0.0\nmaxFps:30\n'
+        }
+        doLast {
+            if (!new File(profile,'PASSED').isFile()) throw new GradleException("Position scenario failed. See ${profile}/logs/latest.log")
+        }
+    }
+}

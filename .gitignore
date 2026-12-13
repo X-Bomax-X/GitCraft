@@ -1,0 +1,22 @@
+.gradle/
+build/
+run/
+.idea/
+*.iml
+
+# Local Minecraft and GitCraft data
+/logs/
+/saves/
+/world/
+/gitcraft/
+/config/
+/mods/
+/crash-reports/
+*.log
+*.log.gz
+
+# Local credentials
+.env
+.env.*
+*.pem
+*.key

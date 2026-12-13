@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "gitcraft",
+  "version": "1.0.0",
+  "icon": "assets/gitcraft/icon.png",
+  "name": "GitCraft",
+  "description": "Сохранения одиночных миров на GitHub с блокировкой между устройствами.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.gitcraft.client.GitCraft"] },
+  "mixins": ["gitcraft.mixins.json", "gitcraft-storage.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "fabric-api": "*",
+    "minecraft": "1.20.1",
+    "java": ">=17"
+  }
+}
+

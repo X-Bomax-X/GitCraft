@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.gitcraft.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["WorldOpenMixin", "ClientCloseMixin", "PlayerDataMixin", "PlayerSaveOrderMixin", "HostBackupMixin", "LanCheatsScreenMixin", "PlayerPermissionsMixin", "LanLoginMixin", "E4steamCheatsMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
+

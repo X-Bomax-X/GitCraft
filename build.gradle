@@ -1,0 +1,45 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.14.10'
+}
+
+group = 'dev.gitcraft'
+version = '1.0.0'
+repositories { mavenCentral() }
+dependencies {
+    implementation include('org.eclipse.jgit:org.eclipse.jgit:7.8.1.202611041320-r')
+    implementation include('com.googlecode.javaewah:JavaEWAH:1.2.3')
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings 'net.fabricmc:yarn:1.20.1+build.10:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.2+1.20.1'
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+sourceSets {
+    scenario {
+        compileClasspath = sourceSets.main.output + configurations.compileClasspath
+        runtimeClasspath = output + sourceSets.main.runtimeClasspath
+    }
+}
+tasks.register('syncScenario', JavaExec) {
+    dependsOn scenarioClasses
+    classpath = sourceSets.scenario.runtimeClasspath
+    mainClass = 'dev.gitcraft.core.SyncScenario'
+}
+test.dependsOn syncScenario
+
+// Build the dedicated mod separately, without any client classes or LAN commands.
+if (providers.gradleProperty('gitcraftServer').isPresent()) {
+    base.archivesName = 'gitcraft-server-fabric-1.20.1'
+    sourceSets.main.java {
+        srcDir 'src/server/java'
+        exclude 'dev/gitcraft/client/**', 'dev/gitcraft/mixin/**'
+    }
+    sourceSets.main.resources.setSrcDirs(['src/server/resources'])
+    processResources {
+        from('src/main/resources/gitcraft-storage.mixins.json')
+        from('src/main/resources') { include 'assets/gitcraft/icon.png' }
+    }
+}

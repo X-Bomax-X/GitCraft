@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "gitcraft",
+  "version": "1.0.0",
+  "icon": "assets/gitcraft/icon.png",
+  "name": "GitCraft Server",
+  "description": "Синхронизация мира выделенного сервера с GitHub.",
+  "environment": "server",
+  "entrypoints": { "server": ["dev.gitcraft.server.GitCraftServer"] },
+  "mixins": ["gitcraft-server.mixins.json", "gitcraft-storage.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "fabric-api": "*",
+    "minecraft": "1.20.1",
+    "java": ">=17"
+  }
+}
